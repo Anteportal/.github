@@ -1,0 +1,158 @@
+% ============================================================================
+% Step 1 design contract — Sencillo V1 -> V2 roadmap (README figure 3)
+% Core conclusion: V1 buys physical certainty, the dataset it produces buys V2
+% algorithmic cost-down; the order cannot be reversed.
+% Prototype: three-stage lateral roadmap + timeline + embedded cost-index chart.
+% Evidence hierarchy: hero = V1 -> data -> V2 chain; support = substitution rows,
+% cost-index bars, milestones; annotations stay quiet.
+% Can it be simpler? The cost-index panel earns its place because it is the one
+% number that states the business claim. No component part numbers or thresholds.
+% Canvas 22 x 9.9 cm.
+% ============================================================================
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec}
+\setsansfont{Helvetica}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.misc,decorations.pathreplacing}
+\definecolor{primary}{HTML}{102A43}
+\definecolor{primary2}{HTML}{1F4668}
+\definecolor{accent}{HTML}{C85A28}
+\definecolor{teal}{HTML}{26788C}
+\definecolor{mist}{HTML}{F4F6F8}
+\definecolor{linegray}{HTML}{D9DEE3}
+\definecolor{textgray}{HTML}{4A5560}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\sffamily]
+\fill[white] (0,0) rectangle (22,9.9);
+
+% ---------- headline ----------
+\node[anchor=west,font=\sffamily\bfseries\large,text=primary] at (0.55,9.34)
+  {Hardware buys certainty. Data buys leverage.};
+\node[anchor=west,font=\sffamily\footnotesize,text=textgray] at (0.55,8.94)
+  {V1 establishes a physical ground truth; V2 converts it into algorithmic cost-down. The order cannot be reversed.};
+
+% =====================================================================
+% cards
+% =====================================================================
+\newcommand{\topcard}[4]{%
+  \pgfmathsetmacro{\cxtwo}{#1+#2}
+  \pgfmathsetmacro{\cxtitle}{#1+0.24}
+  \fill[white,rounded corners=4pt] (#1,4.72) rectangle (\cxtwo,8.45);
+  \draw[linegray,rounded corners=4pt] (#1,4.72) rectangle (\cxtwo,8.45);
+  \fill[#3!9,rounded corners=4pt] (#1,7.72) rectangle (\cxtwo,8.45);
+  \draw[linegray,rounded corners=4pt] (#1,7.72) rectangle (\cxtwo,8.45);
+  \node[anchor=west,font=\sffamily\bfseries\footnotesize,text=#3] at (\cxtitle,8.1) {#4};
+}
+\pgfmathsetmacro{\cxa}{0.55+0.24}
+\pgfmathsetmacro{\cxb}{7.3+0.24}
+\pgfmathsetmacro{\cxc}{14.05+0.24}
+\topcard{0.55}{6.25}{primary}{V1\ \ PHYSICAL BASELINE}
+\topcard{7.3}{6.25}{accent}{GROUND-TRUTH DATASET}
+\topcard{14.05}{7.4}{teal}{V2\ \ ALGORITHMIC COST-DOWN}
+
+% ---------- V1 card ----------
+\node[anchor=west,font=\sffamily\scriptsize\itshape,text=textgray] at (0.8,7.44)
+  {buy certainty, not low cost};
+\newcommand{\vrow}[3]{%
+  \pgfmathsetmacro{\vya}{#1-0.11}
+  \pgfmathsetmacro{\vyb}{#1+0.11}
+  \fill[#3,rounded corners=1.5pt] (0.82,\vya) rectangle (0.98,\vyb);
+  \node[anchor=west,font=\sffamily\scriptsize,text=primary] at (1.1,#1) {#2};}
+\vrow{6.95}{High-resolution position feedback}{primary!55}
+\vrow{6.25}{Direct force sensing}{primary!55}
+\vrow{5.55}{Conservative thermal strategy}{primary!55}
+\node[draw=primary!35,rounded corners=2pt,fill=primary!5,font=\sffamily\scriptsize\bfseries,
+      text=primary,inner sep=3pt] at (3.67,4.98) {BOM cost index 100};
+
+% ---------- dataset card ----------
+\node[anchor=west,font=\sffamily\scriptsize\itshape,text=textgray] at (7.55,7.44)
+  {the second product of V1};
+\newcommand{\ch}[3]{%
+  \node[draw=accent!40,rounded corners=2pt,fill=accent!5,font=\sffamily\fontsize{6.5}{7.5}\selectfont,
+        text=primary,inner sep=2.5pt,minimum width=1.45cm,align=center] at (#1,#2) {#3};}
+\ch{8.25}{6.9}{command}
+\ch{9.9}{6.9}{feedback}
+\ch{11.55}{6.9}{force}
+\ch{8.25}{6.3}{current}
+\ch{9.9}{6.3}{vibration}
+\ch{11.55}{6.3}{vision}
+\node[font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=textgray,align=center] at (10.42,5.62)
+  {one hardware tick $\cdot$ reproducible samples};
+\node[draw=accent!35,rounded corners=2pt,fill=accent!5,font=\sffamily\fontsize{6.5}{7.5}\selectfont,
+      text=accent!80!black,inner sep=3pt,align=center] at (10.42,4.98)
+  {labeled per rivet event};
+
+% ---------- V2 card ----------
+\node[anchor=west,font=\sffamily\scriptsize\itshape,text=textgray] at (14.3,7.44)
+  {buy leverage, not a better machine};
+\newcommand{\vtwo}[2]{%
+  \pgfmathsetmacro{\vya}{#1-0.11}
+  \pgfmathsetmacro{\vyb}{#1+0.11}
+  \fill[teal!55,rounded corners=1.5pt] (14.32,\vya) rectangle (14.48,\vyb);
+  \node[anchor=west,font=\sffamily\scriptsize,text=primary] at (14.6,#1) {#2};}
+\vtwo{7.0}{Vision + encoder fusion}
+\vtwo{6.45}{Sparse thermal sensing + digital twin}
+\vtwo{5.9}{Current-based soft force measurement}
+\vtwo{5.35}{Error mapping from V1 records}
+\node[draw=teal!45,rounded corners=2pt,fill=teal!8,font=\sffamily\scriptsize\bfseries,
+      text=teal!80!black,inner sep=3pt] at (17.9,5.05) {BOM cost index $\leq$60};
+
+% ---------- inter-card arrows ----------
+\draw[accent!70,line width=1.2pt,-{Latex[length=2.2mm]}] (6.85,6.35) -- (7.25,6.35);
+\draw[teal!70,line width=1.2pt,-{Latex[length=2.2mm]}] (13.60,6.35) -- (14.0,6.35);
+\node[font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=textgray,align=center] at (7.05,4.3)
+  {synchronized\\capture};
+\node[font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=textgray,align=center] at (13.8,4.3)
+  {train /\\calibrate};
+
+% =====================================================================
+% bottom-left timeline
+% =====================================================================
+\fill[mist,rounded corners=4pt] (0.55,0.95) rectangle (13.55,3.95);
+\draw[linegray,rounded corners=4pt] (0.55,0.95) rectangle (13.55,3.95);
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=primary] at (0.85,3.65)
+  {Deployment path};
+
+% phase bands
+\fill[primary!7,rounded corners=2pt] (0.85,3.08) rectangle (3.95,3.4);
+\fill[accent!7,rounded corners=2pt] (4.05,3.08) rectangle (6.55,3.4);
+\fill[teal!7,rounded corners=2pt] (6.65,3.08) rectangle (13.25,3.4);
+\node[font=\sffamily\fontsize{6.5}{7.5}\selectfont\bfseries,text=primary] at (2.4,3.24)
+  {V1 sprint};
+\node[font=\sffamily\fontsize{6.5}{7.5}\selectfont\bfseries,text=accent!80!black] at (5.3,3.24)
+  {algorithm validation};
+\node[font=\sffamily\fontsize{6.5}{7.5}\selectfont\bfseries,text=teal!80!black] at (9.95,3.24)
+  {V2 cost-down};
+
+% timeline
+\draw[textgray,line width=1.0pt,-{Latex[length=2.0mm]}] (0.95,2.45) -- (13.15,2.45);
+\foreach \x/\lab in {1.7/{4 weeks},3.4/acceptance,5.3/{8 weeks},8.3/{6--12 months},11.8/volume} {
+  \fill[primary] (\x,2.45) circle (0.055);
+  \node[below,font=\sffamily\fontsize{6}{7}\selectfont,text=textgray,align=center] at (\x,2.32) {\lab};
+}
+\node[anchor=south,font=\sffamily\fontsize{6}{7}\selectfont,text=primary] at (8.3,2.55)
+  {BOM substitution};
+
+% =====================================================================
+% bottom-right cost index panel
+% =====================================================================
+\fill[mist,rounded corners=4pt] (14.05,0.95) rectangle (21.45,3.95);
+\draw[linegray,rounded corners=4pt] (14.05,0.95) rectangle (21.45,3.95);
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=primary] at (14.35,3.65)
+  {BOM cost index};
+\node[anchor=west,font=\sffamily\fontsize{6}{7}\selectfont,text=textgray] at (14.35,3.36)
+  {V1 = 100; target is a directional design goal};
+
+% bars
+\fill[primary!65,rounded corners=2pt] (15.85,2.55) rectangle (20.55,2.95);
+\node[anchor=east,font=\sffamily\fontsize{7}{8}\selectfont,text=primary] at (15.7,2.75) {V1};
+\node[anchor=west,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=primary] at (20.65,2.75) {100};
+
+\fill[teal!75,rounded corners=2pt] (15.85,1.6) rectangle (18.70,2.0);
+\node[anchor=east,font=\sffamily\fontsize{7}{8}\selectfont,text=primary] at (15.7,1.8) {V2};
+\node[anchor=west,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=primary] at (18.80,1.8) {$\leq$60};
+
+\node[anchor=west,font=\sffamily\fontsize{6}{7}\selectfont,text=textgray] at (14.35,1.15)
+  {algorithm replaces hardware; same functional target};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,111 @@
+% ============================================================================
+% Step 1 design contract — Sencillo 8/8 mil error budget (README figure 4)
+% Core conclusion: at 8/8 mil the modeled 3-sigma stack uses ~55% of the system
+% budget, leaving real margin; thermal drift is the largest single term.
+% Prototype: horizontal bar chart + RSS/margin summary panel (mode C).
+% Evidence hierarchy: hero = 55% RSS vs 45% margin; support = per-source shares,
+% honest note that RSS is quadrature and bars are shares, not tolerances.
+% Public posture: all values normalized to the system budget; no absolute microns.
+% Canvas 18 x 9.2 cm.
+% ============================================================================
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec}
+\setsansfont{Helvetica}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.misc,decorations.pathreplacing}
+\definecolor{primary}{HTML}{102A43}
+\definecolor{primary2}{HTML}{1F4668}
+\definecolor{accent}{HTML}{C85A28}
+\definecolor{teal}{HTML}{26788C}
+\definecolor{mist}{HTML}{F4F6F8}
+\definecolor{linegray}{HTML}{D9DEE3}
+\definecolor{textgray}{HTML}{4A5560}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\sffamily]
+\fill[white] (0,0) rectangle (18,9.2);
+
+% ---------- headline ----------
+\node[anchor=west,font=\sffamily\bfseries\large,text=primary] at (0.55,8.85)
+  {Where the 8/8 mil error budget goes.};
+\node[anchor=west,font=\sffamily\footnotesize,text=textgray] at (0.55,8.48)
+  {Each source's share of the system budget at 3$\sigma$. Combined RSS stays below budget with real margin.};
+
+% =====================================================================
+% left panel — per-source bars
+% =====================================================================
+\fill[mist,rounded corners=4pt] (0.55,2.55) rectangle (12.75,8.18);
+\draw[linegray,rounded corners=4pt] (0.55,2.55) rectangle (12.75,8.18);
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=primary] at (0.85,7.92)
+  {Error sources $\cdot$ 3$\sigma$ share};
+\node[anchor=west,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=textgray] at (0.85,7.60)
+  {share of the 100\% system budget};
+
+% axis 0..45% mapped to x 4.6..12.4
+\draw[textgray] (4.6,3.02) -- (12.4,3.02);
+\foreach \v/\x in {0/4.6,10/6.333,20/8.067,30/9.8,40/11.533} {
+  \draw[textgray] (\x,3.02) -- (\x,2.92);
+  \node[below,font=\sffamily\fontsize{6}{7}\selectfont,text=textgray] at (\x,2.91) {\v\%};
+}
+
+
+% rows: y, label, value, colour
+\newcommand{\barrow}[5]{%
+  \pgfmathsetmacro{\bya}{#1-0.14}
+  \pgfmathsetmacro{\byb}{#1+0.14}
+  \pgfmathsetmacro{\blen}{#3*0.1733}
+  \pgfmathsetmacro{\bend}{4.6+\blen}
+  \pgfmathsetmacro{\bval}{4.6+\blen+0.12}
+  \node[anchor=east,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=#4] at (4.48,#1) {#2};
+  \fill[#5,rounded corners=1.5pt] (4.6,\bya) rectangle (\bend,\byb);
+  \node[anchor=west,font=\sffamily\fontsize{6}{7}\selectfont,text=#5] at (\bval,#1) {#3\%};}
+
+\barrow{7.35}{Thermal drift}{40}{accent!80!black}{accent!75}
+\barrow{6.80}{Screw lead error}{24}{primary}{primary!65}
+\barrow{6.25}{Rail straightness}{16}{primary}{primary!65}
+\barrow{5.70}{Fixture repeatability}{16}{primary}{primary!65}
+\barrow{5.15}{Other (vibration, EMI)}{12}{primary}{primary!65}
+\barrow{4.60}{Closed-loop residual}{10}{primary}{primary!65}
+\barrow{4.05}{Bearing end-play}{8}{primary}{primary!65}
+\barrow{3.50}{Spindle run-out}{6}{primary}{primary!65}
+
+
+
+% =====================================================================
+% right panel — RSS vs margin
+% =====================================================================
+\fill[mist,rounded corners=4pt] (13.15,2.55) rectangle (17.45,8.18);
+\draw[linegray,rounded corners=4pt] (13.15,2.55) rectangle (17.45,8.18);
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=primary] at (13.45,7.92)
+  {Combined 3$\sigma$};
+\node[anchor=west,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=textgray] at (13.45,7.60)
+  {quadrature sum, not a bar total};
+
+\node[anchor=west,font=\sffamily\bfseries\fontsize{30}{32}\selectfont,text=primary] at (13.42,6.55)
+  {55\%};
+\node[anchor=west,font=\sffamily\fontsize{7}{8}\selectfont,text=textgray] at (13.48,5.78)
+  {of the system budget};
+
+% 100% stacked bar
+\fill[primary!70,rounded corners=2pt] (13.45,5.05) rectangle (15.51,5.55);
+\fill[mist,rounded corners=2pt] (15.51,5.05) rectangle (17.17,5.55);
+\draw[linegray,rounded corners=2pt] (13.45,5.05) rectangle (17.17,5.55);
+\node[font=\sffamily\fontsize{6}{7}\selectfont,text=white] at (14.48,5.30) {RSS};
+\node[font=\sffamily\fontsize{6}{7}\selectfont,text=textgray] at (16.34,5.30) {margin};
+\node[anchor=west,font=\sffamily\fontsize{6}{7}\selectfont,text=primary] at (13.45,4.75) {55\%};
+\node[anchor=east,font=\sffamily\fontsize{6}{7}\selectfont,text=textgray] at (17.17,4.75) {45\%};
+\node[anchor=west,font=\sffamily\bfseries\fontsize{6.5}{7.5}\selectfont,text=teal!80!black] at (15.08,4.3)
+  {within budget};
+\draw[teal!80,line width=1.0pt] (14.7,4.3) -- (14.82,4.17) -- (15.0,4.43);
+
+\node[font=\sffamily\fontsize{6}{7}\selectfont,text=textgray,align=center,text width=3.6cm]
+  at (15.3,3.3) {RSS combines independent sources in quadrature; the remainder is kept as design margin for tool wear and material variation.};
+
+% =====================================================================
+% bottom note
+% =====================================================================
+\node[anchor=west,font=\sffamily\fontsize{6.5}{7.5}\selectfont,text=textgray,align=left]
+  at (0.6,1.85) {Bars are shares of the system budget, not absolute tolerances. Budget normalized for public presentation; design targets, not measured results.};
+\node[anchor=west,font=\sffamily\fontsize{6}{7}\selectfont,text=textgray]
+  at (0.6,1.35) {Thermal and screw-lead terms are measurable and compensable; spindle and bearing terms are held by assembly and selection.};
+\end{tikzpicture}
+\end{document}
